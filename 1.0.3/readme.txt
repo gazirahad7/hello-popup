@@ -34,7 +34,7 @@ Add a button label and destination URL, then choose whether the link opens in th
 * **Page selection** — Choose the pages where visitors can see the popup.
 * **Automatic opening** — Enable **Open on page load** and set a delay in milliseconds. For example, enter `3000` to wait three seconds.
 * **Click to open** — Add the CSS class `hp-show-popup-btn` to a button on a selected page. Turn off **Open on page load** for a click-only popup.
-* **Repeat visits** — Set **Hide after closing (hours)** to control when the popup can open automatically again. Visitors can still reopen it with the button.
+* **Repeat visits** — Set **Hide after closing (hours)** to control when the popup can open automatically again. Set this to 0 to allow automatic opening on the next selected page load. Visitors can still reopen it with the button.
 
 == Installation ==
 
@@ -78,6 +78,7 @@ Hello Popup stores the time of dismissal in your browser's local storage under t
 == Changelog ==
 
 = 1.0.3 =
+* Set the hide duration to zero to show the popup again on the next eligible page load.
 * Added six templates for offers, newsletters, downloads, product launches, workshops, and surveys.
 * Added a gallery with three featured designs and a **Show more** button to browse all six.
 * Added a full-size preview for template drafts and a coupon code field for **Welcome offer**.

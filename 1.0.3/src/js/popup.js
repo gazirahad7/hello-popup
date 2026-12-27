@@ -17,37 +17,28 @@ if (!selectedPages.includes(currentPageId)) return;
   
 
   const delay = parseInt(popup.getAttribute("data-delay") || HelloPopupData?.delay || 1500);
-  const expiryHours = parseInt(HelloPopupData?.popup_expiry || 24);
+  const expiryHours = parseInt(HelloPopupData.popup_expiry ?? 24, 10);
   const expiryMs = expiryHours * 60 * 60 * 1000;
-  const lastClosed = localStorage.getItem("helloPopupClosedAt");
+  const dismissalKey = "helloPopupClosedAt";
+  let openingTimer;
 
+  const showPopup = () => {
+    clearTimeout(openingTimer);
+    popup.classList.add("hp-show");
+  };
 
-const showPopup = () => {
-  popup.classList.add("hp-show");
-};
-
-const closePopup = () => {
-  popup.classList.remove("hp-show");
-  localStorage.setItem("helloPopupClosedAt", Date.now().toString());
-};
-
-
-  // ✅ Only auto show if enabled and not expired
-  if (HelloPopupData.auto_show === "1") {
-    
-    let shouldShow = true;
-
-    if (lastClosed) {
-      const now = Date.now();
-      const diff = now - parseInt(lastClosed, 10);
-      if (diff < expiryMs) {
-        shouldShow = false;
-      }
+  const closePopup = () => {
+    clearTimeout(openingTimer);
+    popup.classList.remove("hp-show");
+    if (expiryMs > 0) {
+      localStorage.setItem(dismissalKey, Date.now().toString());
     }
+  };
 
-    if (shouldShow) {
-         setTimeout(showPopup, delay);
-
+  if (HelloPopupData.auto_show === "1") {
+    const lastClosed = expiryMs > 0 ? Number(localStorage.getItem(dismissalKey)) : 0;
+    if (!lastClosed || Date.now() - lastClosed >= expiryMs) {
+      openingTimer = setTimeout(showPopup, delay);
     }
   }
 

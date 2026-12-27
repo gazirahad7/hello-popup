@@ -178,7 +178,8 @@ $hello_popup_color_value = static function ($option) {
                     <label
                         for="hello_popup_expiry"><?php esc_html_e('Hide after closing (hours)', 'hello-popup'); ?></label>
                     <input type="number" id="hello_popup_expiry" name="hello_popup_expiry"
-                        value="<?php echo esc_attr(get_option('hello_popup_expiry', 24)); ?>" min="1">
+                        value="<?php echo esc_attr(get_option('hello_popup_expiry', 24)); ?>" min="0" aria-describedby="hello-popup-expiry-help">
+                    <p id="hello-popup-expiry-help" class="description"><?php esc_html_e('Set to 0 to allow the popup to open again on the next page load.', 'hello-popup'); ?></p>
                     <label
                         for="hello_popup_close_btn_color"><?php esc_html_e('Close icon color', 'hello-popup'); ?></label>
                     <input type="color" id="hello_popup_close_btn_color" name="hello_popup_close_btn_color"
