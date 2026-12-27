@@ -67,6 +67,11 @@ document.addEventListener('DOMContentLoaded', () => {
         markChanged();
     }
 
+    const picker = document.getElementById('hp-template-picker');
+    const layoutName = document.getElementById('hp-layout-name');
+    document.getElementById('hp-browse-templates').addEventListener('click', () => picker.showModal());
+    document.getElementById('hp-picker-close').addEventListener('click', () => picker.close());
+
     const choices = form.querySelectorAll('[data-design]');
     const selectedDesign = form.elements.hello_popup_preset;
     const couponField = form.querySelector('.hp-coupon-field');
@@ -74,7 +79,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const dialog = document.querySelector('.hp-preview-dialog');
 
     previewButton.addEventListener('click', () => {
-        const selected = form.querySelector('.hp-template-select[aria-pressed="true"]');
+        const selected = picker.querySelector('.hp-template-select[aria-pressed="true"]');
         const sample = selected.closest('.hp-template-card').querySelector('.hp-design').cloneNode(true);
         const fields = form.elements;
         sample.querySelector('.hp-popup-title').textContent = fields.hello_popup_title.value;
@@ -112,21 +117,24 @@ document.addEventListener('DOMContentLoaded', () => {
 
     for (const choice of choices) {
         choice.addEventListener('click', () => {
+            if (picker.open) picker.close();
             const design = choice.dataset.design;
             if (selectedDesign.value === design) return;
 
             selectedDesign.value = design;
             for (const item of choices) {
-                item.setAttribute('aria-pressed', String(item === choice));
+                item.setAttribute('aria-pressed', String(item.dataset.design === design));
             }
             couponField.hidden = design !== 'coupon';
             previewButton.hidden = design === 'classic';
             if (design === 'classic') {
+                layoutName.textContent = choice.textContent.trim();
                 markChanged();
                 return;
             }
 
             const preset = JSON.parse(choice.dataset.defaults);
+            layoutName.textContent = preset.name;
             for (const key of ['title', 'message', 'cta_text', 'cta_color']) {
                 form.elements['hello_popup_' + key].value = preset[key];
             }

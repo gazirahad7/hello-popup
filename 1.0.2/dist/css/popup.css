@@ -241,6 +241,62 @@ line-height: 100%;
 }
 .hp-design--coupon .hp-design-cta { border-radius: 7cqw; }
 
+.hp-design--newsletter { --hp-paper: #fffbf2; --hp-ink: #4a3034; }
+.hp-design--newsletter::before {
+    content: "";
+    display: block;
+    height: 2cqw;
+    background: repeating-linear-gradient(125deg, #955361 0 3cqw, #fffbf2 3cqw 6cqw, #526e86 6cqw 9cqw, #fffbf2 9cqw 12cqw);
+}
+.hp-design--newsletter .hp-design-body { padding: 7cqw 8cqw; }
+.hp-design--newsletter .hp-popup-title { max-width: 14ch; font-style: italic; }
+.hp-design--newsletter .hp-popup-description { padding-top: 3cqw; border-top: 1px solid #d6c3bd; }
+.hp-design--newsletter .hp-design-cta { border-radius: 0; }
+
+.hp-design--field-guide { --hp-paper: #f2f0df; --hp-ink: #1e3c33; }
+.hp-design--field-guide:has(.hp-design-art) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 32%;
+    grid-template-areas: "copy cover";
+    align-items: center;
+    gap: 4cqw;
+    padding: 9cqw 6cqw;
+}
+.hp-design--field-guide .hp-design-art {
+    grid-area: cover;
+    transform: rotate(4deg);
+    border-inline-start: 1cqw solid #345348;
+    box-shadow: 1px 1px #f4efd9, 2px 2px #9c9d86, 1cqw 1.5cqw 2cqw #2c3e332c;
+}
+.hp-design--field-guide .hp-design-art img { height: 43cqw; border-radius: 0; }
+.hp-design--field-guide:has(.hp-design-art) .hp-design-body { grid-area: copy; padding: 0; }
+.hp-design--field-guide .hp-popup-title { font-size: 7.1cqw; }
+.hp-design--field-guide .hp-design-cta { border-radius: 4cqw; }
+
+.hp-design--feedback { --hp-paper: #eee7fa; --hp-ink: #39264b; }
+.hp-design--feedback .hp-design-body { padding: 7cqw; }
+.hp-design--feedback .hp-popup-title {
+    position: relative;
+    display: block;
+    width: fit-content;
+    max-width: 88%;
+    padding: 3cqw 4cqw;
+    border-radius: 4cqw 4cqw 4cqw 0;
+    background: #fff;
+    font: 700 6.3cqw/1.12 system-ui, sans-serif;
+    letter-spacing: -.04em;
+}
+.hp-design--feedback .hp-popup-title::after {
+    content: "";
+    position: absolute;
+    inset-inline-start: 0;
+    inset-block-end: -2cqw;
+    border-block-start: 2.2cqw solid white;
+    border-inline-end: 3cqw solid transparent;
+}
+.hp-design--feedback .hp-popup-description { margin-top: 5cqw; }
+.hp-design--feedback .hp-design-cta { border-radius: 5cqw 5cqw 0 5cqw; }
+
 .hp-designed-dialog {
     position: relative;
     width: min(490px, calc(100% - 28px));

@@ -30,31 +30,37 @@ $color_value = static function ($option) {
         <?php wp_nonce_field('hello_popup_settings_nonce', 'hello_popup_settings_nonce_field'); ?>
         <input type="hidden" name="action" value="save_hello_popup_settings">
         <input type="hidden" name="hello_popup_preset" value="<?php echo esc_attr($selected_design); ?>">
-        <section class="hp-card hp-templates" aria-labelledby="hp-templates-title">
-            <div class="hp-templates-heading">
-                <h2 id="hp-templates-title"><?php esc_html_e('Featured templates', 'hello-popup'); ?></h2>
-                <button type="button" class="button-link" data-design="classic" aria-pressed="<?php echo $selected_design === 'classic' ? 'true' : 'false'; ?>"><?php esc_html_e('Classic layout', 'hello-popup'); ?></button>
+        <section class="hp-card hp-layout-row" aria-labelledby="hp-layout-label">
+            <div class="hp-layout-summary">
+                <span class="dashicons dashicons-layout" aria-hidden="true"></span>
+                <div>
+                    <h2 id="hp-layout-label"><?php esc_html_e('Popup layout', 'hello-popup'); ?></h2>
+                    <strong id="hp-layout-name"><?php echo esc_html($presets[$selected_design]['name'] ?? __('Classic layout', 'hello-popup')); ?></strong>
+                </div>
             </div>
-            <p class="description"><?php esc_html_e('Choose a starting design to replace the draft text, banner and button color. Edit the details below, then save.', 'hello-popup'); ?></p>
-            <div class="hp-template-grid">
-                <?php foreach ($presets as $design => $popup) : ?>
-                    <div class="hp-template-card">
-                        <div class="hp-template-stage hp-stage--<?php echo esc_attr($design); ?>" aria-hidden="true">
-                            <div class="hp-template-mini">
-                                <?php $is_preview = true; include __DIR__ . '/preset-content.php'; ?>
-                            </div>
-                        </div>
-                        <button type="button" class="hp-template-select" data-design="<?php echo esc_attr($design); ?>"
-                            data-defaults="<?php echo esc_attr(wp_json_encode($popup)); ?>"
-                            aria-pressed="<?php echo $selected_design === $design ? 'true' : 'false'; ?>">
-                            <span><?php echo esc_html($popup['name']); ?></span>
-                            <span class="hp-choice-use"><?php esc_html_e('Use template', 'hello-popup'); ?></span>
-                            <span class="hp-choice-selected"><?php esc_html_e('Selected', 'hello-popup'); ?></span>
-                        </button>
-                    </div>
+            <button type="button" class="button" id="hp-browse-templates" aria-haspopup="dialog" aria-controls="hp-template-picker"><?php esc_html_e('Show more', 'hello-popup'); ?></button>
+            <div class="hp-template-grid hp-featured-grid">
+                <?php foreach (array_slice($presets, 0, 3, true) as $design => $popup) : ?>
+                    <?php include __DIR__ . '/template-card.php'; ?>
                 <?php endforeach; ?>
             </div>
+            <p class="description hp-featured-help"><?php esc_html_e('Choosing a template replaces the draft text, banner and button color.', 'hello-popup'); ?></p>
         </section>
+        <dialog id="hp-template-picker" aria-labelledby="hp-templates-title">
+            <div class="hp-picker-heading">
+                <h2 id="hp-templates-title"><?php esc_html_e('Featured templates', 'hello-popup'); ?></h2>
+                <button type="button" class="button" id="hp-picker-close" autofocus><?php esc_html_e('Close', 'hello-popup'); ?></button>
+            </div>
+            <div class="hp-picker-body">
+                <p class="description"><?php esc_html_e('Choose a starting design to replace the draft text, banner and button color. Edit the details below, then save.', 'hello-popup'); ?></p>
+                <div class="hp-template-grid">
+                    <?php foreach ($presets as $design => $popup) : ?>
+                        <?php include __DIR__ . '/template-card.php'; ?>
+                    <?php endforeach; ?>
+                </div>
+                <button type="button" class="button-link hp-classic-choice" data-design="classic" aria-pressed="<?php echo $selected_design === 'classic' ? 'true' : 'false'; ?>"><?php esc_html_e('Classic layout', 'hello-popup'); ?></button>
+            </div>
+        </dialog>
         <div class="hp-columns">
             <div class="hp-stack">
                 <section class="hp-card">

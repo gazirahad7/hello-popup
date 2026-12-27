@@ -35,6 +35,30 @@ class Presets
                 'image'       => '',
                 'coupon_code' => 'WELCOME10',
             ],
+            'newsletter' => [
+                'name'        => __('Newsletter invitation', 'hello-popup'),
+                'title'       => __('Letters from the studio', 'hello-popup'),
+                'message'     => __('Once a month, we share a work in progress, a tip from the studio and a few things worth reading.', 'hello-popup'),
+                'cta_text'    => __('Join the mailing list', 'hello-popup'),
+                'cta_color'   => '#873d48',
+                'image'       => '',
+            ],
+            'field-guide' => [
+                'name'        => __('Downloadable guide', 'hello-popup'),
+                'title'       => __('The weekend trail guide', 'hello-popup'),
+                'message'     => __('Pack for a day on the trail with a field guide to route planning, layers and the essentials to bring.', 'hello-popup'),
+                'cta_text'    => __('Get the guide', 'hello-popup'),
+                'cta_color'   => '#285047',
+                'image'       => HELLO_POPUP_URL . '/src/images/trail-guide.jpg',
+            ],
+            'feedback' => [
+                'name'        => __('Feedback survey', 'hello-popup'),
+                'title'       => __('How was your visit?', 'hello-popup'),
+                'message'     => __('What worked well? What was hard to find? Your feedback helps us decide what to improve next.', 'hello-popup'),
+                'cta_text'    => __('Share feedback', 'hello-popup'),
+                'cta_color'   => '#583789',
+                'image'       => '',
+            ],
         ];
     }
 
