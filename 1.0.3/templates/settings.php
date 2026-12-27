@@ -32,11 +32,11 @@ $hello_popup_color_value = static function ($option) {
         <input type="hidden" name="hello_popup_preset" value="<?php echo esc_attr($hello_popup_selected_design); ?>">
         <section class="hp-card hp-layout-row" aria-labelledby="hp-layout-label">
             <div class="hp-layout-summary">
-                <span class="dashicons dashicons-layout" aria-hidden="true"></span>
-                <div>
-                    <h2 id="hp-layout-label"><?php esc_html_e('Popup layout', 'hello-popup'); ?></h2>
+                <h2 id="hp-layout-label"><span class="dashicons dashicons-grid-view" aria-hidden="true"></span><?php esc_html_e('Popup layout', 'hello-popup'); ?></h2>
+                <span class="hp-layout-selection">
+                    <?php esc_html_e('Selected', 'hello-popup'); ?>
                     <strong id="hp-layout-name"><?php echo esc_html($hello_popup_presets[$hello_popup_selected_design]['name'] ?? __('Classic layout', 'hello-popup')); ?></strong>
-                </div>
+                </span>
             </div>
             <button type="button" class="button" id="hp-browse-templates" aria-haspopup="dialog" aria-controls="hp-template-picker"><?php esc_html_e('Show more', 'hello-popup'); ?></button>
             <div class="hp-template-grid hp-featured-grid">

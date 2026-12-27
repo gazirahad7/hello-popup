@@ -18,7 +18,7 @@ $color_value = static function ($option) {
 <div class="wrap hp-settings">
     <header class="hp-header">
         <div class="hp-brand">
-            <img src="<?php echo esc_url(HELLO_POPUP_URL . '/src/images/logo-2.png'); ?>" width="52" height="52" alt="">
+            <img src="<?php echo esc_url(HELLO_POPUP_URL . '/src/images/hello-popup.png'); ?>" width="52" height="52" alt="">
             <h1><?php esc_html_e('Hello Popup settings', 'hello-popup'); ?></h1>
         </div>
         <button type="button" id="start-tour-btn" class="button">
@@ -32,11 +32,11 @@ $color_value = static function ($option) {
         <input type="hidden" name="hello_popup_preset" value="<?php echo esc_attr($selected_design); ?>">
         <section class="hp-card hp-layout-row" aria-labelledby="hp-layout-label">
             <div class="hp-layout-summary">
-                <span class="dashicons dashicons-layout" aria-hidden="true"></span>
-                <div>
-                    <h2 id="hp-layout-label"><?php esc_html_e('Popup layout', 'hello-popup'); ?></h2>
+                <h2 id="hp-layout-label"><span class="dashicons dashicons-grid-view" aria-hidden="true"></span><?php esc_html_e('Popup layout', 'hello-popup'); ?></h2>
+                <span class="hp-layout-selection">
+                    <?php esc_html_e('Selected', 'hello-popup'); ?>
                     <strong id="hp-layout-name"><?php echo esc_html($presets[$selected_design]['name'] ?? __('Classic layout', 'hello-popup')); ?></strong>
-                </div>
+                </span>
             </div>
             <button type="button" class="button" id="hp-browse-templates" aria-haspopup="dialog" aria-controls="hp-template-picker"><?php esc_html_e('Show more', 'hello-popup'); ?></button>
             <div class="hp-template-grid hp-featured-grid">
