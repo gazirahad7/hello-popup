@@ -13,6 +13,7 @@ delete_option('hello_popup_image');
 delete_option('hello_popup_delay');
 delete_option('hello_popup_cta_text');
 delete_option('hello_popup_cta_url');
+delete_option('hello_popup_cta_new_tab');
 delete_option('hello_popup_cta_color');
 delete_option('hello_popup_shortcode');
 delete_option('hello_popup_expiry');
@@ -41,6 +42,7 @@ if (is_multisite()) {
     delete_option('hello_popup_delay');
     delete_option('hello_popup_cta_text');
     delete_option('hello_popup_cta_url');
+    delete_option('hello_popup_cta_new_tab');
     delete_option('hello_popup_cta_color');
     delete_option('hello_popup_shortcode');
     delete_option('hello_popup_expiry');

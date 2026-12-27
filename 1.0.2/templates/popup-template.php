@@ -16,6 +16,8 @@
     $attachment_id = attachment_url_to_postid($image);
     $delay     = (int) get_option('hello_popup_delay', 1500);
     $shortcode = get_option('hello_popup_shortcode');
+    $cta_text = trim((string) get_option('hello_popup_cta_text', ''));
+    $cta_url  = esc_url(get_option('hello_popup_cta_url', ''));
 
 ?>
 
@@ -38,15 +40,15 @@
         </div>
 
 
-        <?php if (!empty(get_option('hello_popup_cta_text'))) : ?>
-    <div class="hp-cta-button-wrapper">
-        <a href="<?php echo esc_url(get_option('hello_popup_cta_url')); ?>"
-           class="hp-cta-button"
-           style="background-color: <?php echo esc_attr(get_option('hello_popup_cta_color', '#000')); ?>;">
-            <?php echo esc_html(get_option('hello_popup_cta_text')); ?>
-        </a>
-    </div>
-<?php endif; ?>
+        <?php if ($cta_text !== '' && $cta_url !== '') : ?>
+            <div class="hp-cta-button-wrapper">
+                <a href="<?php echo $cta_url; ?>" class="hp-cta-button"
+                    <?php if (get_option('hello_popup_cta_new_tab', false)) : ?>target="_blank" rel="noopener"<?php endif; ?>
+                    style="background-color: <?php echo esc_attr(get_option('hello_popup_cta_color', '#000')); ?>;">
+                    <?php echo esc_html($cta_text); ?>
+                </a>
+            </div>
+        <?php endif; ?>
 
 
         <div class="hp-shortcode">

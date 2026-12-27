@@ -67,29 +67,34 @@ class Assets
         ]);
     }
 
-    // admin assets enqueue
-    public function enqueue_admin_assets()
+    public function enqueue_admin_assets($hook_suffix)
     {
+        if ($hook_suffix !== 'toplevel_page_hello-popup') {
+            return;
+        }
 
- wp_enqueue_code_editor([
-        'type' => 'text/css',
-    ]);
-
-    wp_enqueue_script('wp-theme-plugin-editor');
-    wp_enqueue_style('wp-codemirror');
-        
-          // ✅ Load media uploader script
-    wp_enqueue_media();
-        wp_enqueue_style('hello-popup-admin-css', HELLO_POPUP_URL . '/dist/css/admin.css', [], filemtime(HELLO_POPUP_DIR . '/dist/css/admin.css'), 'all');
-        wp_enqueue_script('hello-popup-admin-js', HELLO_POPUP_URL . '/dist/js/admin.js', ['jquery'], filemtime(HELLO_POPUP_DIR . '/dist/js/admin.js'), true);
-
-            wp_enqueue_script('hello-popup-admin-guide', HELLO_POPUP_URL . '/dist/js/guide.js', ['jquery'], filemtime(HELLO_POPUP_DIR . '/dist/js/guide.js'), true);
-
-             wp_enqueue_style('hello-popup-admin-guide-style', HELLO_POPUP_URL . '/dist/css/guide.css', [], filemtime(HELLO_POPUP_DIR . '/dist/css/guide.css'), 'all');
+        $editor = wp_enqueue_code_editor(['type' => 'text/css']);
+        wp_enqueue_media();
+        wp_enqueue_style('hello-popup-admin-css', HELLO_POPUP_URL . '/dist/css/admin.css', [], filemtime(HELLO_POPUP_DIR . '/dist/css/admin.css'));
+        wp_enqueue_script('hello-popup-admin-js', HELLO_POPUP_URL . '/dist/js/admin.js', $editor ? ['code-editor'] : [], filemtime(HELLO_POPUP_DIR . '/dist/js/admin.js'), true);
+        wp_enqueue_script('hello-popup-admin-guide', HELLO_POPUP_URL . '/dist/js/guide.js', ['wp-i18n'], filemtime(HELLO_POPUP_DIR . '/dist/js/guide.js'), true);
+        wp_set_script_translations('hello-popup-admin-guide', 'hello-popup');
+        wp_enqueue_style('hello-popup-admin-guide-style', HELLO_POPUP_URL . '/dist/css/guide.css', [], filemtime(HELLO_POPUP_DIR . '/dist/css/guide.css'));
 
         wp_localize_script('hello-popup-admin-js', 'HelloPopupAdminData', [
             'ajax_url' => admin_url('admin-ajax.php'),
-            'nonce'    => wp_create_nonce('hello_popup_settings_nonce'),
+            'editor'   => $editor,
+            'messages' => [
+                'unsaved' => __('Unsaved changes', 'hello-popup'),
+                'saving'  => __('Saving…', 'hello-popup'),
+                'saved'   => __('Settings saved.', 'hello-popup'),
+                'failed'  => __('Could not save settings. Please try again.', 'hello-popup'),
+                'select'  => __('Select image', 'hello-popup'),
+                'change'  => __('Change image', 'hello-popup'),
+                'choose'  => __('Choose a banner image', 'hello-popup'),
+                'use'     => __('Use this image', 'hello-popup'),
+                'copied'  => __('Copied', 'hello-popup'),
+            ],
         ]);
     }
 

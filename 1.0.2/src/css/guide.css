@@ -1,0 +1,24 @@
+.driver-popover.hp-guide {
+    width: 300px;
+    min-width: 0;
+    max-width: calc(100vw - 24px);
+    padding: 18px;
+    border-radius: 10px;
+    color: #183744;
+    box-shadow: 0 8px 28px rgba(19, 48, 62, .22);
+}
+.hp-guide .driver-popover-title { padding-inline-end: 18px; font-size: 17px; }
+.hp-guide .driver-popover-description { color: #405864; line-height: 1.5; }
+.hp-guide .driver-popover-close-btn { width: 32px; height: 32px; color: #536977; }
+.hp-guide .driver-popover-footer button {
+    padding: 6px 12px;
+    border-radius: 5px;
+    font-size: 13px;
+    text-shadow: none;
+}
+.hp-guide .driver-popover-footer .driver-popover-next-btn {
+    border-color: #12647a;
+    background: #12647a;
+    color: white;
+}
+.hp-guide button:focus-visible { outline: 2px solid #2271b1; outline-offset: 2px; }

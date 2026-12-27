@@ -1,130 +1,78 @@
 import { driver } from 'driver.js';
 import 'driver.js/dist/driver.css';
+import '../css/guide.css';
 
-const driverInstance = driver({
-  showProgress: true,
-  allowClose: true,
-  nextBtnText: 'Next',
-  prevBtnText: 'Back',
-  doneBtnText: 'Finish',
-  animate: true,
-    
+const { __ } = wp.i18n;
+const start = document.getElementById('start-tour-btn');
 
-  steps: [
-    {
-      element: '#enable-toggle',
-      popover: {
-        title: 'Enable Popup',
-        description: 'Turn this switch on to enable the popup globally.',
-      },
-    },
-
-    {
-      element: '#hello_popup_title',
-      popover: {
-        title: 'Popup Title',
-        description: 'Set the title for your popup. This is the main heading.',
-      },
-    },
-    {
-      element: '#hello_popup_message',
-      popover: {
-        title: 'Popup Description',
-        description: 'Set the description text for your popup.',
-      },
-    },
-    {
-      element: '#popup_image_button',
-      popover: {
-        title: 'Upload Image',
-        description: 'Upload or change the popup banner image here.',
-      },
-    },
-    {
-      element: '#hello_popup_cta_text',
-      popover: {
-        title: 'CTA Button Title',
-        description: 'Set the text shown on your popup CTA button.',
-      },
-    },
-    {
-        element: '#hello_popup_cta_url',
-        popover: {
-            title: 'CTA Button Link',
-            description: 'Set the URL where the CTA button will redirect users.',
+const guide = driver({
+    popoverClass: 'hp-guide',
+    showProgress: true,
+    disableActiveInteraction: true,
+    animate: false,
+    nextBtnText: __('Next', 'hello-popup'),
+    prevBtnText: __('Back', 'hello-popup'),
+    doneBtnText: __('Finish', 'hello-popup'),
+    stageRadius: 6,
+    stagePadding: 5,
+    steps: [
+        {
+            element: '#hello_popup_title',
+            popover: {
+                title: __('Popup content', 'hello-popup'),
+                description: __('Write your title and message. Use the optional shortcode field to embed a form.', 'hello-popup'),
+            },
         },
+        {
+            element: '#popup_image_button',
+            popover: {
+                title: __('Banner image', 'hello-popup'),
+                description: __('Choose an image from your media library or upload a new one.', 'hello-popup'),
+            },
         },
-    {
-        element: '#hello_popup_cta_color',
-        popover: {
-            title: 'Background Color',
-            description: 'Set the background color for your popup CTA button.',
+        {
+            element: '.hp-destination',
+            popover: {
+                title: __('Call to action', 'hello-popup'),
+                description: __('Set the button text and destination URL. Select “Open link in a new tab” to keep visitors on the current page.', 'hello-popup'),
+            },
         },
+        {
+            element: '.hp-pages',
+            popover: {
+                title: __('Display rules', 'hello-popup'),
+                description: __('Enable the popup and select the pages where it should appear. Turn on “Open on page load” to show it automatically.', 'hello-popup'),
+            },
+        },
+        {
+            element: '#hello_popup_delay',
+            popover: {
+                title: __('Timing and controls', 'hello-popup'),
+                description: __('Set the opening delay and how long the popup stays hidden after closing. Use the trigger class to open it from a button.', 'hello-popup'),
+            },
+        },
+        {
+            element: '#save-settings',
+            popover: {
+                side: 'top',
+                align: 'end',
+                title: __('Save settings', 'hello-popup'),
+                description: __('Finish the guide, then select Save settings to apply your changes.', 'hello-popup'),
+            },
+        },
+    ],
+    onDestroyStarted: () => {
+        const target = guide.getActiveElement();
+        const focusTarget = target?.id === 'save-settings' ? target : start;
+        guide.destroy();
+        focusTarget?.focus({ preventScroll: true });
     },
-    {
-      element: '#hello_popup_shortcode',
-      popover: {
-        title: 'Shortcode',
-        description: 'Add any valid shortcode to display the popup.',
-      },
-    },
-
-    // for showing the popup on specific pages
-    {
-      element: '.hp-multiselect-wrapper',
-      popover: {
-        title: 'Show on Specific Pages',
-        description: 'Select the pages where you want the popup to appear.',
-      },
-    },
-
-    {
-      element: '#hello_popup_delay',
-      popover: {
-        title: 'Popup Delay',
-        description: 'Set the delay (in milliseconds) before the popup appears.',
-      },
-    },
-    {
-      element: '#hello_popup_expiry',
-      popover: {
-        title: 'Popup Expiry',
-        description: 'Set how long (in hours) to hide the popup after it is closed.',
-      },
-    },
-
-    {
-      element: '#popup_trigger_class',
-      popover: {
-        title: 'Button Trigger',
-        description: 'Add  this class to any button to trigger the popup.',
-      },
-    },
-       
-
-    {
-      element: '#save-settings',
-      popover: {
-        title: 'Update Settings',
-        description: 'Click here to save your changes.',
-      },
-    },
-  ],
 });
 
-// Start the tour on button click
-document.getElementById('start-tour-btn')?.addEventListener('click', () => {
-  driverInstance.drive(); 
-});
+start?.addEventListener('click', () => guide.drive());
 
-
-// Automatically start tour if URL contains `guide=1`
-const urlParams = new URLSearchParams(window.location.search);
-
-if (urlParams.get('guide') === '1') {
-  window.addEventListener('load', () => {
-    setTimeout(() => {
-      driverInstance.drive();
-    }, 500); 
-  });
+if (start && new URLSearchParams(window.location.search).get('guide') === '1') {
+    window.addEventListener('load', () => {
+        if (!guide.isActive()) guide.drive();
+    });
 }

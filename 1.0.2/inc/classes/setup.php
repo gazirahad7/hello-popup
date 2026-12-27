@@ -10,6 +10,8 @@ class Setup
 {
     use Singleton;
 
+    const MAX_CSS_LENGTH = 10000;
+
     public function __construct()
     {
         $this->setup_hook();
@@ -94,6 +96,12 @@ register_setting('hello_popup_settings_group', 'hello_popup_cta_url',
             ]
         );
 
+        register_setting('hello_popup_settings_group', 'hello_popup_cta_new_tab', [
+            'type'              => 'boolean',
+            'sanitize_callback' => [$this, 'sanitize_enabled'],
+            'default'           => false,
+        ]);
+
         // Register color setting with default value
         register_setting('hello_popup_settings_group', 'hello_popup_cta_color', [
             'type'              => 'string',
@@ -146,23 +154,16 @@ register_setting('hello_popup_group', 'hello_popup_custom_css', [
     public function sanitize_selected_pages($value) {
     return array_map('absint', (array) $value);
     }
-    // public function sanitize_custom_css($value) {
-    //  return wp_kses($value, []);
-    // }
-
-    public function sanitize_custom_css($value) {
+    public function sanitize_custom_css($value)
+    {
         $value = wp_strip_all_tags($value);
-    
-        if (strlen($value) > 10000) {
-            add_settings_error('hello_popup_custom_css', 'css_too_long', __('Custom CSS must be less than 10000 characters.', 'hello-popup'));
-            return '';
+        if (mb_strlen($value, 'UTF-8') > self::MAX_CSS_LENGTH) {
+            add_settings_error('hello_popup_custom_css', 'css_too_long', __('Custom CSS can contain up to 10,000 characters.', 'hello-popup'));
+            return get_option('hello_popup_custom_css', '');
         }
-    
+
         return $value;
     }
-    
-
-
 
     public function settings_page()
     {
@@ -178,13 +179,17 @@ register_setting('hello_popup_group', 'hello_popup_custom_css', [
     public function save_hello_popup_settings()
     {
         if (
-    ! current_user_can('manage_options') ||
-    ! isset($_POST['hello_popup_settings_nonce_field']) ||
-    ! wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['hello_popup_settings_nonce_field'])), 'hello_popup_settings_nonce')
-) {
-    wp_send_json_error(['message' => 'Unauthorized request']);
-}
+            ! current_user_can('manage_options') ||
+            ! isset($_POST['hello_popup_settings_nonce_field']) ||
+            ! wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['hello_popup_settings_nonce_field'])), 'hello_popup_settings_nonce')
+        ) {
+            wp_send_json_error(['message' => __('Reload this page and try saving again.', 'hello-popup')], 403);
+        }
 
+        $css = wp_unslash($_POST['hello_popup_custom_css'] ?? '');
+        if (! is_string($css) || mb_strlen($css, 'UTF-8') > self::MAX_CSS_LENGTH) {
+            wp_send_json_error(['message' => __('Custom CSS can contain up to 10,000 characters.', 'hello-popup')], 400);
+        }
 
         $options = [
             'hello_popup_enabled'   => isset($_POST['hello_popup_enabled']) ? 1 : 0,
@@ -196,12 +201,12 @@ register_setting('hello_popup_group', 'hello_popup_custom_css', [
 
             'hello_popup_cta_text'  => sanitize_text_field(wp_unslash($_POST['hello_popup_cta_text'] ?? __('Click Here', 'hello-popup'))),
             'hello_popup_cta_url'   => esc_url_raw(wp_unslash($_POST['hello_popup_cta_url'] ?? '')),
+            'hello_popup_cta_new_tab' => ($_POST['hello_popup_cta_new_tab'] ?? '') === '1' ? 1 : 0,
             'hello_popup_cta_color' => sanitize_hex_color(wp_unslash($_POST['hello_popup_cta_color'] ?? '#ff0000')), 
             'hello_popup_close_btn_color' => sanitize_hex_color(wp_unslash($_POST['hello_popup_close_btn_color'] ?? '#000')), 
             'hello_popup_shortcode' => sanitize_text_field(wp_unslash($_POST['hello_popup_shortcode'] ?? '')),
             'hello_popup_expiry'    => absint($_POST['hello_popup_expiry'] ?? 24),
-         'hello_popup_custom_css' => wp_kses(wp_unslash($_POST['hello_popup_custom_css'] ?? ''), []),
-
+            'hello_popup_custom_css' => wp_kses($css, []),
 
         ];
 
