@@ -1,3 +1,4 @@
+import '../css/presets.css';
 import '../css/admin.css';
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -64,6 +65,74 @@ document.addEventListener('DOMContentLoaded', () => {
         else preview.removeAttribute('src');
         select.textContent = url ? messages.change : messages.select;
         markChanged();
+    }
+
+    const choices = form.querySelectorAll('[data-design]');
+    const selectedDesign = form.elements.hello_popup_preset;
+    const couponField = form.querySelector('.hp-coupon-field');
+    const previewButton = document.getElementById('hp-preview-open');
+    const dialog = document.querySelector('.hp-preview-dialog');
+
+    previewButton.addEventListener('click', () => {
+        const selected = form.querySelector('.hp-template-select[aria-pressed="true"]');
+        const sample = selected.closest('.hp-template-card').querySelector('.hp-design').cloneNode(true);
+        const fields = form.elements;
+        sample.querySelector('.hp-popup-title').textContent = fields.hello_popup_title.value;
+        sample.querySelector('.hp-popup-description').textContent = fields.hello_popup_message.value;
+        sample.querySelector('.hp-design-dismiss').remove();
+        const cta = sample.querySelector('.hp-design-cta');
+        cta.textContent = fields.hello_popup_cta_text.value;
+        cta.style.backgroundColor = fields.hello_popup_cta_color.value;
+        cta.hidden = !cta.textContent.trim() || !fields.hello_popup_cta_url.value.trim();
+
+        const code = sample.querySelector('.hp-offer-code');
+        if (code) {
+            code.textContent = fields.hello_popup_coupon_code.value;
+            code.hidden = !code.textContent.trim();
+        }
+        if (image.value) {
+            const art = document.createElement('div');
+            art.className = 'hp-design-art';
+            const photo = document.createElement('img');
+            photo.alt = '';
+            photo.src = image.value;
+            art.append(photo);
+            sample.querySelector('.hp-design-art')?.remove();
+            sample.prepend(art);
+        } else {
+            sample.querySelector('.hp-design-art:not(.hp-workshop-print)')?.remove();
+        }
+        dialog.querySelector('.hp-designed-dialog').replaceChildren(sample);
+        dialog.querySelector('.hp-preview-close').style.color = fields.hello_popup_close_btn_color.value;
+        dialog.querySelector('.hp-preview-note').hidden = !fields.hello_popup_shortcode.value.trim();
+        dialog.showModal();
+    });
+    dialog.querySelector('.hp-preview-close').addEventListener('click', () => dialog.close());
+
+
+    for (const choice of choices) {
+        choice.addEventListener('click', () => {
+            const design = choice.dataset.design;
+            if (selectedDesign.value === design) return;
+
+            selectedDesign.value = design;
+            for (const item of choices) {
+                item.setAttribute('aria-pressed', String(item === choice));
+            }
+            couponField.hidden = design !== 'coupon';
+            previewButton.hidden = design === 'classic';
+            if (design === 'classic') {
+                markChanged();
+                return;
+            }
+
+            const preset = JSON.parse(choice.dataset.defaults);
+            for (const key of ['title', 'message', 'cta_text', 'cta_color']) {
+                form.elements['hello_popup_' + key].value = preset[key];
+            }
+            if (design === 'coupon') form.elements.hello_popup_coupon_code.value = preset.coupon_code;
+            setImage(preset.image);
+        });
     }
 
     select.addEventListener('click', () => {

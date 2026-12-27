@@ -5,6 +5,8 @@ if (! defined('WP_UNINSTALL_PLUGIN')) {
 }
 
 // Clean up options from the options table
+delete_option('hello_popup_preset');
+delete_option('hello_popup_coupon_code');
 delete_option('hello_popup_enabled');
 delete_option('hello_popup_auto_show');
 delete_option('hello_popup_title');
@@ -34,6 +36,8 @@ if (is_multisite()) {
     foreach ($sites as $site) {
         switch_to_blog($site->blog_id);
 
+    delete_option('hello_popup_preset');
+    delete_option('hello_popup_coupon_code');
     delete_option('hello_popup_enabled');
     delete_option('hello_popup_auto_show');
     delete_option('hello_popup_title');

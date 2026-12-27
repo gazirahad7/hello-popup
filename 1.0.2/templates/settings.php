@@ -3,6 +3,8 @@ if (! defined('ABSPATH')) {
     exit;
 }
 
+$presets        = \HELLOPOPUP\Inc\Classes\Presets::all();
+$selected_design = \HELLOPOPUP\Inc\Classes\Presets::sanitize(get_option('hello_popup_preset', 'classic'));
 $pages          = get_pages();
 $selected_pages = array_map('absint', (array) get_option('hello_popup_selected_pages', []));
 $image          = get_option('hello_popup_image', '');
@@ -27,6 +29,32 @@ $color_value = static function ($option) {
     <form id="hello-popup-settings-form" method="post">
         <?php wp_nonce_field('hello_popup_settings_nonce', 'hello_popup_settings_nonce_field'); ?>
         <input type="hidden" name="action" value="save_hello_popup_settings">
+        <input type="hidden" name="hello_popup_preset" value="<?php echo esc_attr($selected_design); ?>">
+        <section class="hp-card hp-templates" aria-labelledby="hp-templates-title">
+            <div class="hp-templates-heading">
+                <h2 id="hp-templates-title"><?php esc_html_e('Featured templates', 'hello-popup'); ?></h2>
+                <button type="button" class="button-link" data-design="classic" aria-pressed="<?php echo $selected_design === 'classic' ? 'true' : 'false'; ?>"><?php esc_html_e('Classic layout', 'hello-popup'); ?></button>
+            </div>
+            <p class="description"><?php esc_html_e('Choose a starting design to replace the draft text, banner and button color. Edit the details below, then save.', 'hello-popup'); ?></p>
+            <div class="hp-template-grid">
+                <?php foreach ($presets as $design => $popup) : ?>
+                    <div class="hp-template-card">
+                        <div class="hp-template-stage hp-stage--<?php echo esc_attr($design); ?>" aria-hidden="true">
+                            <div class="hp-template-mini">
+                                <?php $is_preview = true; include __DIR__ . '/preset-content.php'; ?>
+                            </div>
+                        </div>
+                        <button type="button" class="hp-template-select" data-design="<?php echo esc_attr($design); ?>"
+                            data-defaults="<?php echo esc_attr(wp_json_encode($popup)); ?>"
+                            aria-pressed="<?php echo $selected_design === $design ? 'true' : 'false'; ?>">
+                            <span><?php echo esc_html($popup['name']); ?></span>
+                            <span class="hp-choice-use"><?php esc_html_e('Use template', 'hello-popup'); ?></span>
+                            <span class="hp-choice-selected"><?php esc_html_e('Selected', 'hello-popup'); ?></span>
+                        </button>
+                    </div>
+                <?php endforeach; ?>
+            </div>
+        </section>
         <div class="hp-columns">
             <div class="hp-stack">
                 <section class="hp-card">
@@ -71,6 +99,11 @@ $color_value = static function ($option) {
                 <section class="hp-card">
                     <h2><span class="dashicons dashicons-admin-links"
                             aria-hidden="true"></span><?php esc_html_e('Call to action', 'hello-popup'); ?></h2>
+                    <div class="hp-coupon-field" <?php if ($selected_design !== 'coupon') : ?>hidden<?php endif; ?>>
+                        <label for="hello_popup_coupon_code"><?php esc_html_e('Coupon code', 'hello-popup'); ?></label>
+                        <input type="text" id="hello_popup_coupon_code" name="hello_popup_coupon_code" value="<?php echo esc_attr(get_option('hello_popup_coupon_code', '')); ?>" aria-describedby="hp-coupon-help">
+                        <p class="description" id="hp-coupon-help"><?php esc_html_e('Use an active code from your store and match the offer text to its discount.', 'hello-popup'); ?></p>
+                    </div>
                     <label for="hello_popup_cta_text"><?php esc_html_e('Button text', 'hello-popup'); ?></label>
                     <input type="text" id="hello_popup_cta_text" name="hello_popup_cta_text"
                         value="<?php echo esc_attr(get_option('hello_popup_cta_text', '')); ?>">
@@ -165,8 +198,14 @@ $color_value = static function ($option) {
         </section>
         <footer class="hp-save-bar">
             <span id="hello-popup-settings-message" role="status"></span>
+            <button type="button" id="hp-preview-open" class="button" <?php if ($selected_design === 'classic') : ?>hidden<?php endif; ?>><?php esc_html_e('Preview popup', 'hello-popup'); ?></button>
             <button type="submit" id="save-settings"
                 class="button button-primary"><?php esc_html_e('Save settings', 'hello-popup'); ?></button>
         </footer>
     </form>
+    <dialog class="hp-preview-dialog" aria-label="<?php esc_attr_e('Popup preview', 'hello-popup'); ?>">
+        <div class="hp-designed-dialog"></div>
+        <button type="button" class="hp-preview-close" aria-label="<?php esc_attr_e('Close preview', 'hello-popup'); ?>">&times;</button>
+        <p class="hp-preview-note" hidden><?php esc_html_e('Shortcode content appears on the published page.', 'hello-popup'); ?></p>
+    </dialog>
 </div>

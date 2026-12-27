@@ -1,4 +1,5 @@
 import "../css/popup.css";
+import "../css/presets.css";
 
 
  document?.addEventListener("DOMContentLoaded",  () =>{

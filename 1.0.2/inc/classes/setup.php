@@ -46,6 +46,17 @@ class Setup
     public function register_settings()
     {
 
+        register_setting('hello_popup_group', 'hello_popup_preset', [
+            'type'              => 'string',
+            'sanitize_callback' => [Presets::class, 'sanitize'],
+            'default'           => 'classic',
+        ]);
+        register_setting('hello_popup_group', 'hello_popup_coupon_code', [
+            'type'              => 'string',
+            'sanitize_callback' => 'sanitize_text_field',
+            'default'           => '',
+        ]);
+
         register_setting('hello_popup_group', 'hello_popup_enabled', [
             'type'              => 'boolean',
             'sanitize_callback' => [$this, 'sanitize_enabled'],
@@ -209,6 +220,13 @@ register_setting('hello_popup_group', 'hello_popup_custom_css', [
             'hello_popup_custom_css' => wp_kses($css, []),
 
         ];
+
+        if (isset($_POST['hello_popup_preset'])) {
+            $options['hello_popup_preset'] = Presets::sanitize(wp_unslash($_POST['hello_popup_preset']));
+        }
+        if (isset($_POST['hello_popup_coupon_code'])) {
+            $options['hello_popup_coupon_code'] = sanitize_text_field(wp_unslash($_POST['hello_popup_coupon_code']));
+        }
 
         foreach ($options as $key => $value) {
             update_option($key, $value);
