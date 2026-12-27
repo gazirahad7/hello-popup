@@ -2,7 +2,7 @@
 
 /**
  * Plugin Name:       Hello Popup
- * Description:       Design a popup with six templates, choose where it appears, and open it on a timer or from a button.
+ * Description:       Create a popup for offers, newsletter signups, or downloads. Choose from six templates and control where and when it opens.
  * Version:           1.0.3
  * Requires at least: 5.2
  * Requires PHP:      7.2
@@ -57,9 +57,7 @@ function hello_popup_activate()
         }
     }
 
-    // Set a flag for redirect after activation
-add_option('hello_popup_redirect_after_activation', true);
-
+    add_option('hello_popup_redirect_after_activation', true);
 }
 
 // for redirect after activation guide
@@ -67,9 +65,7 @@ add_action('admin_init', 'hello_popup_redirect_after_activation');
 function hello_popup_redirect_after_activation() {
     if (get_option('hello_popup_redirect_after_activation')) {
         delete_option('hello_popup_redirect_after_activation');
-                    
-    // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Safe redirect on plugin activation
-
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Core sets this display flag after bulk activation. It only suppresses the welcome redirect.
         if (!isset($_GET['activate-multi'])) {
             wp_safe_redirect(admin_url('admin.php?page=hello-popup&guide=1'));
             exit;

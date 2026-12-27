@@ -1,6 +1,6 @@
 === Hello Popup ===
 Contributors: gazirahad7
-Tags: popup, alert, modal, notification, marketing
+Tags: popup, modal, newsletter, coupon, announcement
 Requires at least: 5.2
 Tested up to: 7.2
 Requires PHP: 7.2
@@ -8,21 +8,33 @@ Stable tag: 1.0.3
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
-Create a popup from six templates, choose the pages where it appears, and open it on a timer or when a visitor clicks a button.
+Create a popup for offers, newsletter signups, or downloads. Choose from six templates and control where and when it opens.
 
 == Description ==
 
-Use Hello Popup to announce new products, invite visitors to a workshop, share a coupon, or link to a signup form, download, or survey. Manage one popup from the Hello Popup menu in your WordPress dashboard.
+**Hello Popup is an all-in-one popup solution for WordPress.** Share a discount code, invite readers to join your newsletter, or offer a downloadable guide. Design your popup in the dashboard and choose the pages where it appears.
 
-= Choose a layout =
+= Six editable templates =
 
-Start with Classic or choose one of six templates: New arrivals, Workshop invitation, Welcome offer, Newsletter invitation, Downloadable guide, and Feedback survey. Three designs appear in the editor. Select **Show more** to browse all six.
+* **Welcome offer** — Display a coupon code from your store and link to your shop.
+* **Newsletter invitation** — Embed a signup form with a shortcode or link to your signup page.
+* **Downloadable guide** — Pair a cover image with a button that opens your file or download page.
+* **New arrivals** — Feature a product photo and link to the collection.
+* **Workshop invitation** — Announce an event and send visitors to your booking page.
+* **Feedback survey** — Ask visitors about their experience and link to a survey.
 
-Choosing a template fills in the draft text, banner, and button style. Edit the details, set the destination URL, and use **Preview popup** to see your template before saving. The button can open the link in the same tab or a new tab. Add a shortcode to display content from another plugin inside the published popup.
+= Customize and preview your popup =
 
-= Choose when the popup opens =
+The editor shows three featured designs. Select **Show more** to browse all six or choose **Classic layout**. Picking a template replaces the draft text, image, and button color. Use **Preview popup** to review your edits to any of the six templates before saving.
 
-Select the pages where the popup should appear. Enable **Open on page load** and set a delay in milliseconds, or add the CSS class `hp-show-popup-btn` to a button on a selected page so visitors can open it themselves. Set how many hours to wait before automatically showing the popup again after a visitor closes it.
+Add a button label and destination URL, then choose whether the link opens in the same tab or a new one. You can also add a form shortcode, change the close icon color, and fine-tune the design with custom CSS.
+
+= Control where and when it opens =
+
+* **Page selection** — Choose the pages where visitors can see the popup.
+* **Automatic opening** — Enable **Open on page load** and set a delay in milliseconds. For example, enter `3000` to wait three seconds.
+* **Click to open** — Add the CSS class `hp-show-popup-btn` to a button on a selected page. Turn off **Open on page load** for a click-only popup.
+* **Repeat visits** — Set **Hide after closing (hours)** to control when the popup can open automatically again. Visitors can still reopen it with the button.
 
 == Installation ==
 
@@ -37,17 +49,21 @@ Select the pages where the popup should appear. Enable **Open on page load** and
 
 Your popup uses the Classic layout and your saved settings. You can switch to a template when you are ready.
 
-= How do I use the newsletter, download, and coupon templates? =
+= Can I show different popups on different pages? =
 
-For a newsletter or survey, point the button to your signup or survey page, or paste an existing form shortcode into **Popup content**. For a download, enter the URL of your file or download page. For a welcome offer, enter an active coupon code from your store and match the offer text to its discount.
+Hello Popup manages one active popup. All selected pages use the same design, content, and timing.
+
+= How do I add a newsletter form? =
+
+Copy the shortcode from your form plugin into **Shortcode (optional)** under **Popup content**. Save your settings and visit a selected page to test the form. Shortcodes render on the published page.
+
+= How do I set up a discount code? =
+
+Create a coupon in your store, choose **Welcome offer**, and replace the sample code with your active code. Update the offer text to match the discount. Your store applies the discount at checkout.
 
 = Why does my popup appear in the editor but not on my page? =
 
 Check that **Enable popup** is on and that the page is selected. For automatic display, also enable **Open on page load**. If you recently closed the popup in that browser, the hide duration can delay its next automatic appearance. A button with the manual trigger class can still open it.
-
-= Can I customize the styling? =
-
-Yes. Set the button and close icon colors in the editor and add CSS in the **Custom CSS** section under **Timing and controls**. Shortcodes render on the published page.
 
 = How does the popup remember when I closed it? =
 
@@ -62,11 +78,14 @@ Hello Popup stores the time of dismissal in your browser's local storage under t
 == Changelog ==
 
 = 1.0.3 =
-* Added six editable popup templates, a template picker, and a full-size draft preview.
-* Added an option to open the call-to-action link in a new tab.
-* Updated the settings layout and guided tour. The save area shows pending changes and save feedback.
-* Improved custom CSS validation so oversized input is reported before settings are saved.
-* Tested with WordPress 7.2 and PHP 8.6.1.
+* Added six templates for offers, newsletters, downloads, product launches, workshops, and surveys.
+* Added a gallery with three featured designs and a **Show more** button to browse all six.
+* Added a full-size preview for template drafts and a coupon code field for **Welcome offer**.
+* Added the option to open the call-to-action link in a new tab.
+* Updated the settings layout, guided tour, and plugin logo. The save area now shows unsaved changes and confirms successful saves.
+* The editor now checks the 10,000-character limit for custom CSS before saving any settings.
+* Popup markup, scripts, and styles now load only on selected pages while the popup is enabled.
+* Verified that upgrading from 1.0.2 preserves saved settings and the Classic layout on WordPress 7.2 with PHP 8.6.1.
 
 = 1.0.2 =
 * Enabled sticky Save button that appears on scroll-up
@@ -84,4 +103,4 @@ Hello Popup stores the time of dismissal in your browser's local storage under t
 == Upgrade Notice ==
 
 = 1.0.3 =
-Adds six popup templates, a full-size draft preview, and a new-tab link option. Existing popups continue to use the Classic layout.
+Preview six new templates and choose whether links open in a new tab. Your existing popup keeps its saved settings and Classic layout.

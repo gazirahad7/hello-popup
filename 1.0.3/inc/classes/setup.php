@@ -197,8 +197,11 @@ register_setting('hello_popup_group', 'hello_popup_custom_css', [
             wp_send_json_error(['message' => __('Reload this page and try saving again.', 'hello-popup')], 403);
         }
 
-        $css = wp_unslash($_POST['hello_popup_custom_css'] ?? '');
-        if (! is_string($css) || mb_strlen($css, 'UTF-8') > self::MAX_CSS_LENGTH) {
+        if (isset($_POST['hello_popup_custom_css']) && (
+            ! is_string($_POST['hello_popup_custom_css']) ||
+            // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Measure the original input before wp_kses() removes markup.
+            mb_strlen(wp_unslash($_POST['hello_popup_custom_css']), 'UTF-8') > self::MAX_CSS_LENGTH
+        )) {
             wp_send_json_error(['message' => __('Custom CSS can contain up to 10,000 characters.', 'hello-popup')], 400);
         }
 
@@ -212,17 +215,17 @@ register_setting('hello_popup_group', 'hello_popup_custom_css', [
 
             'hello_popup_cta_text'  => sanitize_text_field(wp_unslash($_POST['hello_popup_cta_text'] ?? __('Click Here', 'hello-popup'))),
             'hello_popup_cta_url'   => esc_url_raw(wp_unslash($_POST['hello_popup_cta_url'] ?? '')),
-            'hello_popup_cta_new_tab' => ($_POST['hello_popup_cta_new_tab'] ?? '') === '1' ? 1 : 0,
+            'hello_popup_cta_new_tab' => sanitize_text_field(wp_unslash($_POST['hello_popup_cta_new_tab'] ?? '')) === '1' ? 1 : 0,
             'hello_popup_cta_color' => sanitize_hex_color(wp_unslash($_POST['hello_popup_cta_color'] ?? '#ff0000')), 
             'hello_popup_close_btn_color' => sanitize_hex_color(wp_unslash($_POST['hello_popup_close_btn_color'] ?? '#000')), 
             'hello_popup_shortcode' => sanitize_text_field(wp_unslash($_POST['hello_popup_shortcode'] ?? '')),
             'hello_popup_expiry'    => absint($_POST['hello_popup_expiry'] ?? 24),
-            'hello_popup_custom_css' => wp_kses($css, []),
+            'hello_popup_custom_css' => wp_kses(wp_unslash($_POST['hello_popup_custom_css'] ?? ''), []),
 
         ];
 
         if (isset($_POST['hello_popup_preset'])) {
-            $options['hello_popup_preset'] = Presets::sanitize(wp_unslash($_POST['hello_popup_preset']));
+            $options['hello_popup_preset'] = Presets::sanitize(sanitize_key(wp_unslash($_POST['hello_popup_preset'])));
         }
         if (isset($_POST['hello_popup_coupon_code'])) {
             $options['hello_popup_coupon_code'] = sanitize_text_field(wp_unslash($_POST['hello_popup_coupon_code']));

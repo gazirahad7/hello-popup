@@ -20,24 +20,29 @@ class Assets
         add_action('wp_enqueue_scripts', [$this, 'enqueue_assets']);
         add_action('wp_footer', [$this, 'render_popup_markup']);
         add_action('admin_enqueue_scripts', [$this, 'enqueue_admin_assets']);
-
-
-    add_action('wp_head', function () {
-    $custom_css = get_option('hello_popup_custom_css', '');
-
-    if (!empty($custom_css)) {
-        echo '<style id="hello-popup-custom-css">' . esc_html($custom_css) . '</style>';
     }
-});
 
-
+    private function should_display_popup()
+    {
+        if (! get_option('hello_popup_enabled') || (! is_page() && ! is_home())) {
+            return false;
+        }
+        $page_id = get_queried_object_id();
+        return $page_id > 0 && in_array($page_id, array_map('absint', (array) get_option('hello_popup_selected_pages', [])), true);
     }
 
     public function enqueue_assets()
     {
+        if (! $this->should_display_popup()) {
+            return;
+        }
         wp_enqueue_style('hello-popup-css', HELLO_POPUP_URL . '/dist/css/popup.css', [], filemtime(HELLO_POPUP_DIR . '/dist/css/popup.css'), 'all');
+        $custom_css = get_option('hello_popup_custom_css', '');
+        if ($custom_css !== '') {
+            wp_add_inline_style('hello-popup-css', wp_strip_all_tags($custom_css));
+        }
         wp_enqueue_script('hello-popup-js', HELLO_POPUP_URL . '/dist/js/popup.js', [], filemtime(HELLO_POPUP_DIR . '/dist/js/popup.js'), true);
-
+        wp_script_add_data('hello-popup-js', 'strategy', 'defer');
 
         $current_id = get_queried_object_id();
 
@@ -100,8 +105,8 @@ class Assets
 
     public function render_popup_markup()
     {
-
-        require_once HELLO_POPUP_DIR . '/templates/popup-template.php';
-
+        if ($this->should_display_popup()) {
+            require_once HELLO_POPUP_DIR . '/templates/popup-template.php';
+        }
     }
 }

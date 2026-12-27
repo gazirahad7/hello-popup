@@ -31,10 +31,10 @@ delete_option('hello_popup_close_btn_color');
 // multisite
 
 if (is_multisite()) {
-    $sites = get_sites();
+    $hello_popup_sites = get_sites();
 
-    foreach ($sites as $site) {
-        switch_to_blog($site->blog_id);
+    foreach ($hello_popup_sites as $hello_popup_site) {
+        switch_to_blog($hello_popup_site->blog_id);
 
     delete_option('hello_popup_preset');
     delete_option('hello_popup_coupon_code');
