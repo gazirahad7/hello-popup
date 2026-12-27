@@ -331,7 +331,7 @@
 .hp-multiselect-wrapper { max-height: 180px; overflow-y: auto; border: 1px solid var(--hp-line); border-radius: 6px; }
 .hp-multiselect-wrapper label, .hp-multiselect-wrapper p { display: block; margin: 0; padding: 8px 12px; }
 .hp-multiselect-wrapper label + label { border-top: 1px solid var(--hp-line); }
-.hp-css { margin-top: 18px; }
+.hp-css { min-width: 0; }
 .hp-css .CodeMirror { height: 11rem; border: 1px solid var(--hp-line); border-radius: 6px; }
 .hp-save-bar {
     justify-content: flex-end;

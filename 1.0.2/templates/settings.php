@@ -194,14 +194,15 @@ $color_value = static function ($option) {
                         <?php esc_html_e('Add this class to a button on a selected page to open the popup.', 'hello-popup'); ?>
                     </p>
                 </section>
+
+                <section class="hp-card hp-css">
+                    <h2><label for="hello_popup_custom_css"><span class="dashicons dashicons-editor-code"
+                                aria-hidden="true"></span><?php esc_html_e('Custom CSS', 'hello-popup'); ?></label></h2>
+                    <textarea id="hello_popup_custom_css" name="hello_popup_custom_css" rows="6" class="large-text code"
+                        placeholder="#hp-modal {}"><?php echo esc_textarea(get_option('hello_popup_custom_css', '')); ?></textarea>
+                </section>
             </div>
         </div>
-        <section class="hp-card hp-css">
-            <h2><label for="hello_popup_custom_css"><span class="dashicons dashicons-editor-code"
-                        aria-hidden="true"></span><?php esc_html_e('Custom CSS', 'hello-popup'); ?></label></h2>
-            <textarea id="hello_popup_custom_css" name="hello_popup_custom_css" rows="6" class="large-text code"
-                placeholder="#hp-modal {}"><?php echo esc_textarea(get_option('hello_popup_custom_css', '')); ?></textarea>
-        </section>
         <footer class="hp-save-bar">
             <span id="hello-popup-settings-message" role="status"></span>
             <button type="button" id="hp-preview-open" class="button" <?php if ($selected_design === 'classic') : ?>hidden<?php endif; ?>><?php esc_html_e('Preview popup', 'hello-popup'); ?></button>
